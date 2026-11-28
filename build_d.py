@@ -234,7 +234,9 @@ def run(ns):
              ("d", "D · Наръчник за пациента", "Всяка процедура има своя страница със схеми стъпка по стъпка.", "Every treatment has its own page with step-by-step diagrams."),
              ("e", "E · Бутиков, светъл", "Топъл слонова кост, елегантен шрифт, атмосфера на бутиков хотел. Светлият вариант на C.", "Warm ivory and an elegant serif, like a boutique hotel. The light version of C."),
              ("f", "F · Скандинавски, мента", "Въздушно сиво и мента, номерирани услуги, ценоразпис в раздели, въпроси и отговори.", "Airy grey and mint, numbered services, tabbed price list, FAQ."),
-             ("g", "G · Семеен, светлосин", "Светлосин, „отворено сега“ най-горе, акцент върху семейството и НЗОК.", "Pale blue, 'open now' at the top, focused on families and the NHIF.")]
+             ("g", "G · Семеен, светлосин", "Светлосин, „отворено сега“ най-горе, акцент върху семейството и НЗОК.", "Pale blue, 'open now' at the top, focused on families and the NHIF."),
+             ("h", "H · Егейско море", "Варосано бяло и гръцко синьо, къщичка със син купол, вълни и меандър.", "Whitewash and Greek blue, a blue-dome house, waves and a Greek key."),
+             ("i", "I · Савана и джунгла", "Пясък и охра, залез над акации, тропически листа около детския раздел.", "Sand and ochre, a sunset over acacias, jungle leaves around the children's section.")]
     items = "".join(f'<a class="m" href="{k}/"><b>{t}</b><span>{bg}</span><span class="en">{en}</span></a>' for k, t, bg, en in cards)
     index = f'''<title>Ки-Дент · Макети на сайта</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,7 +249,7 @@ h1{{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 .4rem}}p{{color:var(--muted)}}
 .m{{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.3rem;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}}
 .m:hover{{border-color:var(--accent)}}.m b{{font-size:1.15rem}}.m span{{color:var(--muted)}}.m .en{{font-size:.88rem}}</style>
 <main><h1>Ки-Дент · д-р Ирена Христова</h1>
-<p>Седем варианта на сайта. E, F и G са по идеи от популярни сайтове на кабинети в САЩ, Великобритания и Европа. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Seven website mock-ups; E, F and G draw on popular practice sites in the US, UK and Europe. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
+<p>Девет варианта на сайта. E, F и G са по идеи от популярни сайтове на кабинети в САЩ, Великобритания и Европа; H и I са вдъхновени от морето и Гърция и от Африка. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Nine website mock-ups; E, F and G draw on popular practice sites in the US, UK and Europe; H and I are inspired by the Greek sea and by Africa. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
 <div class="list">{items}</div></main>'''
     (SITE / "index.html").write_text(ns["site_doc"](index), encoding="utf-8")
     (SITE / ".nojekyll").write_text("")

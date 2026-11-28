@@ -693,6 +693,8 @@ page("kident-c.html", "Ки-Дент · Макет C", C_CSS, C_BODY, "c")
 
 import build_e  # noqa: E402  (versions E, F, G)
 build_e.run(globals())
+import build_h  # noqa: E402  (versions H, I)
+build_h.run(globals())
 
 import build_d  # noqa: E402  (version D + site index; uses the helpers above)
 build_d.run(globals())

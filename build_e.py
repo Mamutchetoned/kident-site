@@ -118,16 +118,7 @@ RQ_CSS = """
 """
 
 
-def run(ns):
-    T, CLINIC, ICONS = ns["T"], ns["CLINIC"], ns["ICONS"]
-    T.update(NEW_T)
-    ph, lang_toggle, feedback_form, contact_block, steps, nav_links = (
-        ns["ph"], ns["lang_toggle"], ns["feedback_form"], ns["contact_block"], ns["steps"], ns["nav_links"])
-    FORM_CSS = ns["FORM_CSS"]
-    tel = f'<a class="tel" href="tel:{CLINIC["phone_intl"]}">{CLINIC["phone"]}</a>'
-    rating = f'★ {CLINIC["rating"]}'
-    rv = f'{CLINIC["reviews"]} <span data-t="reviews_word"></span> <span data-t="rating_label"></span>'
-
+def make_page(ns):
     def page(fname, title, css, body, site_dir):
         js = ns["SHARED_JS"].replace("__DATA__", json.dumps(ns["DATA"], ensure_ascii=False))
         js = js.replace("  const mode = host.dataset.prices;\n",
@@ -141,12 +132,14 @@ def run(ns):
         doc = f'<title>{title}</title>\n' + css + ns["mockbar_link"](body) + f"\n<script>{js}</script>\n"
         (d / "index.html").write_text(ns["site_doc"](doc), encoding="utf-8")
 
-    def rq_form():
-        days = "".join(f'<label class="opt"><input type="checkbox" name="rq-day" value="{i}"><span data-bi="{bg}|{en}"></span></label>'
-                       for i, (bg, en) in enumerate([("Пон", "Mon"), ("Вт", "Tue"), ("Ср", "Wed"), ("Чет", "Thu"), ("Пет", "Fri")]))
-        times = "".join(f'<label class="opt"><input type="radio" name="rq-time" value="{k}"><span data-t="{k}"></span></label>'
-                        for k in ("rq_am", "rq_pm", "rq_any"))
-        return f'''<form id="rq-form" class="rq" novalidate>
+    return page
+
+def rq_form():
+    days = "".join(f'<label class="opt"><input type="checkbox" name="rq-day" value="{i}"><span data-bi="{bg}|{en}"></span></label>'
+                   for i, (bg, en) in enumerate([("Пон", "Mon"), ("Вт", "Tue"), ("Ср", "Wed"), ("Чет", "Thu"), ("Пет", "Fri")]))
+    times = "".join(f'<label class="opt"><input type="radio" name="rq-time" value="{k}"><span data-t="{k}"></span></label>'
+                    for k in ("rq_am", "rq_pm", "rq_any"))
+    return f'''<form id="rq-form" class="rq" novalidate>
   <label for="rq-name" data-t="rq_name"></label><input id="rq-name" type="text" autocomplete="name">
   <label for="rq-phone" data-t="rq_phone"></label><input id="rq-phone" type="tel" autocomplete="tel" inputmode="tel">
   <fieldset><legend data-t="rq_days"></legend>{days}</fieldset>
@@ -156,9 +149,23 @@ def run(ns):
   <p id="rq-msg" role="status"></p>
 </form>'''
 
-    def faq():
-        return "".join(f'<details><summary data-bi="{q[0]}|{q[1]}"></summary><p data-bi="{a[0]}|{a[1]}"></p></details>' for q, a in FAQ)
 
+def faq():
+    return "".join(f'<details><summary data-bi="{q[0]}|{q[1]}"></summary><p data-bi="{a[0]}|{a[1]}"></p></details>' for q, a in FAQ)
+
+
+
+def run(ns):
+    T, CLINIC, ICONS = ns["T"], ns["CLINIC"], ns["ICONS"]
+    T.update(NEW_T)
+    ph, lang_toggle, feedback_form, contact_block, steps, nav_links = (
+        ns["ph"], ns["lang_toggle"], ns["feedback_form"], ns["contact_block"], ns["steps"], ns["nav_links"])
+    FORM_CSS = ns["FORM_CSS"]
+    tel = f'<a class="tel" href="tel:{CLINIC["phone_intl"]}">{CLINIC["phone"]}</a>'
+    rating = f'★ {CLINIC["rating"]}'
+    rv = f'{CLINIC["reviews"]} <span data-t="reviews_word"></span> <span data-t="rating_label"></span>'
+
+    page = make_page(ns)
     footer = '<footer class="w"><span data-bi="Ки-Дент · д-р Ирена Христова|Ki-Dent · Dr Irena Hristova"></span> · <span data-t="footer"></span></footer>'
 
     # ------------------------------------------------------------ E: hospitality, ivory
