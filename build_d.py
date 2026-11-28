@@ -244,7 +244,7 @@ h1{{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 .4rem}}p{{color:var(--muted)}}
 .m{{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.3rem;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}}
 .m:hover{{border-color:var(--accent)}}.m b{{font-size:1.15rem}}.m span{{color:var(--muted)}}.m .en{{font-size:.88rem}}</style>
 <main><h1>Ки-Дент · д-р Ирена Христова</h1>
-<p>Четири варианта на сайта. Снимките, цените и текстовете са примерни и ще бъдат уточнени.<br>Four website mock-ups. Photos, prices and texts are drafts.</p>
+<p>Четири варианта на сайта. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Four website mock-ups. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
 <div class="list">{items}</div></main>'''
     (SITE / "index.html").write_text(ns["site_doc"](index), encoding="utf-8")
     (SITE / ".nojekyll").write_text("")

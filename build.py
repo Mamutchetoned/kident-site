@@ -36,7 +36,7 @@ prices = json.loads((ROOT / "prices.json").read_text(encoding="utf-8"))
 procs = []
 for (key, cat, icon, nzok, nbg, nen, dbg, den, tbg, ten) in PROCEDURES:
     p = prices.get(key)
-    if p is None:
+    if p is None or p.get("price") is None:
         continue
     procs.append({"key": key, "cat": cat, "icon": icon, "nzok": nzok,
                   "name": [nbg, nen], "desc": [dbg, den], "time": [tbg, ten],
