@@ -691,5 +691,8 @@ page("kident-a.html", "Ки-Дент · Макет A", A_CSS, A_BODY, "a")
 page("kident-b.html", "Ки-Дент · Макет B", B_CSS, B_BODY, "b")
 page("kident-c.html", "Ки-Дент · Макет C", C_CSS, C_BODY, "c")
 
+import build_e  # noqa: E402  (versions E, F, G)
+build_e.run(globals())
+
 import build_d  # noqa: E402  (version D + site index; uses the helpers above)
 build_d.run(globals())
