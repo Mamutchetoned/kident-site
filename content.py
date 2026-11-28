@@ -33,7 +33,7 @@ CATEGORIES = [
     ("kids", "За деца", "For children"),
     ("prevent", "Профилактика", "Prevention"),
     ("treat", "Лечение", "Treatment"),
-    ("surgery", "Хирургия и импланти", "Surgery & implants"),
+    ("surgery", "Хирургия", "Surgery"),
     ("prosth", "Коронки и протези", "Crowns & dentures"),
     ("aesth", "Избелване", "Whitening"),
 ]
