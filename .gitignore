@@ -1,0 +1,6 @@
+# kept local: competitor price research and raw averages
+PRICE-RESEARCH.md
+prices.json
+build/
+__pycache__/
+.DS_Store
