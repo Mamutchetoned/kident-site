@@ -250,6 +250,7 @@ h1{{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 .4rem}}p{{color:var(--muted)}}
 .m:hover{{border-color:var(--accent)}}.m b{{font-size:1.15rem}}.m span{{color:var(--muted)}}.m .en{{font-size:.88rem}}</style>
 <main><h1>Ки-Дент · д-р Ирена Христова</h1>
 <p>Девет варианта на сайта. E, F и G са по идеи от популярни сайтове на кабинети в САЩ, Великобритания и Европа; H и I са вдъхновени от морето и Гърция и от Африка. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Nine website mock-ups; E, F and G draw on popular practice sites in the US, UK and Europe; H and I are inspired by the Greek sea and by Africa. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
-<div class="list">{items}</div></main>'''
+<div class="list">{items}</div>
+<p style="margin-top:2rem"><a href="personal/" style="color:var(--accent);font-weight:600">Втора серия: по любимите ѝ цветове →</a><br>Second series: by her favourite colours</p></main>'''
     (SITE / "index.html").write_text(ns["site_doc"](index), encoding="utf-8")
     (SITE / ".nojekyll").write_text("")

@@ -698,3 +698,6 @@ build_h.run(globals())
 
 import build_d  # noqa: E402  (version D + site index; uses the helpers above)
 build_d.run(globals())
+
+import build_p  # noqa: E402  (second series: palettes from her photos)
+build_p.run(globals())
