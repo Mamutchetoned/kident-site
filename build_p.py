@@ -71,7 +71,7 @@ def palette_section(d):
         f'<div class="pal-c"><span style="background:{h}"></span><b data-bi="{bg}|{en}"></b><code>{h}</code></div>'
         for h, bg, en in d["swatches"])
     return (f'<section class="pal"><div class="w"><p class="pal-k" data-bi="Палитрата|The palette"></p>'
-            f'<h2 data-bi="Цветовете идват от нейните снимки|The colours come from her own photos"></h2>'
+            f'<h2 data-bi="{d.get("pal_title", "Цветовете идват от нейните снимки|The colours come from her own photos")}"></h2>'
             f'<p class="pal-d" data-bi="{d["desc"][0]}|{d["desc"][1]}"></p><div class="pal-g">{chips}</div></div></section>')
 
 

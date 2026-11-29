@@ -701,3 +701,6 @@ build_d.run(globals())
 
 import build_p  # noqa: E402  (second series: palettes from her photos)
 build_p.run(globals())
+
+import build_pink  # noqa: E402  (pink series on layout E)
+build_pink.run(globals())
