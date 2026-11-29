@@ -238,6 +238,15 @@ def run(ns):
              ("h", "H · Егейско море", "Варосано бяло и гръцко синьо, къщичка със син купол, вълни и меандър.", "Whitewash and Greek blue, a blue-dome house, waves and a Greek key."),
              ("i", "I · Савана и джунгла", "Пясък и охра, залез над акации, тропически листа около детския раздел.", "Sand and ochre, a sunset over acacias, jungle leaves around the children's section.")]
     items = "".join(f'<a class="m" href="{k}/"><b>{t}</b><span>{bg}</span><span class="en">{en}</span></a>' for k, t, bg, en in cards)
+    # The colour series (J–L from her photos, M–O pink) as option cards too, with their swatches.
+    from build_p import DESIGNS
+    from build_pink import PINK
+
+    def series(folder, designs):
+        return "".join(
+            f'<a class="m" href="{folder}/{d["key"]}/"><span class="sw">'
+            f'{"".join(f"<i style=background:{h}></i>" for h, _, _ in d["swatches"])}</span>'
+            f'<b>{d["label"]}</b><span>{d["desc"][0]}</span><span class="en">{d["desc"][1]}</span></a>' for d in designs)
     index = f'''<title>Ки-Дент · Макети на сайта</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
@@ -247,11 +256,22 @@ main{{max-width:46rem;margin:0 auto;padding:3rem max(16px,env(safe-area-inset-ri
 h1{{font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 .4rem}}p{{color:var(--muted)}}
 .list{{display:grid;gap:.8rem;margin-top:2rem}}
 .m{{display:flex;flex-direction:column;gap:.2rem;padding:1.1rem 1.3rem;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}}
-.m:hover{{border-color:var(--accent)}}.m b{{font-size:1.15rem}}.m span{{color:var(--muted)}}.m .en{{font-size:.88rem}}</style>
+.m:hover{{border-color:var(--accent)}}.m b{{font-size:1.15rem}}.m span{{color:var(--muted)}}.m .en{{font-size:.88rem}}
+h2{{font-size:1.35rem;margin:3rem 0 .2rem;scroll-margin-top:1rem}}
+.toc{{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}}
+.toc a{{padding:.4rem .85rem;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}}
+.sw{{display:flex;gap:4px;margin-bottom:.4rem}}.sw i{{flex:1;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.06)}}</style>
 <main><h1>Ки-Дент · д-р Ирена Христова</h1>
-<p>Девет варианта на сайта. E, F и G са по идеи от популярни сайтове на кабинети в САЩ, Великобритания и Европа; H и I са вдъхновени от морето и Гърция и от Африка. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Nine website mock-ups; E, F and G draw on popular practice sites in the US, UK and Europe; H and I are inspired by the Greek sea and by Africa. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
+<p>Петнадесет варианта на сайта в три групи. Цените са по ценоразписа от 01.01.2027 г.; снимките и текстовете са примерни.<br>Fifteen website mock-ups in three groups. Prices follow the price list valid from 1 Jan 2027; photos and texts are drafts.</p>
+<nav class="toc"><a href="#main">A–I · Макети</a><a href="#personal">J–L · Любимите ѝ цветове</a><a href="#pink">M–O · Розово</a></nav>
+<h2 id="main">A–I · Макети</h2>
+<p>E, F и G са по идеи от популярни сайтове на кабинети в САЩ, Великобритания и Европа; H и I са вдъхновени от морето и Гърция и от Африка.<br>E, F and G draw on popular practice sites in the US, UK and Europe; H and I are inspired by the Greek sea and by Africa.</p>
 <div class="list">{items}</div>
-<p style="margin-top:2rem"><a href="personal/" style="color:var(--accent);font-weight:600">Втора серия: по любимите ѝ цветове →</a><br>Second series: by her favourite colours</p>
-<p><a href="pink/" style="color:var(--accent);font-weight:600">Розово: светлият бутиков макет в три розови варианта →</a><br>Pink: the light boutique layout in three pinks</p></main>'''
+<h2 id="personal">J–L · По любимите ѝ цветове</h2>
+<p>Цветовете на дрехите ѝ, морето и небето от нейните снимки.<br>Colours from her clothes, the sea and the sky in her own photos.</p>
+<div class="list">{series("personal", DESIGNS)}</div>
+<h2 id="pink">M–O · Розово</h2>
+<p>Светлият бутиков макет E в три много светли розови варианта.<br>The light boutique layout E in three very light pinks.</p>
+<div class="list">{series("pink", PINK)}</div></main>'''
     (SITE / "index.html").write_text(ns["site_doc"](index), encoding="utf-8")
     (SITE / ".nojekyll").write_text("")
